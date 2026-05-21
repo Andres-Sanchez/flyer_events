@@ -5,11 +5,12 @@ const icon = playerBtn.querySelector("i");
 const djCard = document.querySelectorAll(".dj-card");
 const playAudio = document.getElementById("playAudio");
 const imgLogo = document.getElementById("imgLogo");
+
+
 window.addEventListener("DOMContentLoaded", () => {
     history.scrollRestoration = "manual";
     window.scrollTo(0, 0);
 })
-
 
 
 
@@ -45,15 +46,16 @@ const playPlayer = () => {
 
 playerBtn.addEventListener("click", playPlayer);
 
-
-/* Rimuovo lo stato active quando l'audio è in pausa attraverso l'evento */
-
+/* rotazione img */
 playAudio.addEventListener("play", () => {
     imgLogo.classList.add("rotaction");
 })
+/* Rimuovo lo stato active quando l'audio è in pausa attraverso l'evento */
+
+
 
 playAudio.addEventListener("pause", () => {
-
+    /* fine rotazione */
     imgLogo.classList.remove("rotaction");
 
     djCard.forEach(dj => {
@@ -64,6 +66,9 @@ playAudio.addEventListener("pause", () => {
     })
 })
 playAudio.addEventListener("ended", () => {
+
+    imgLogo.classList.remove("rotaction");
+
     djCard.forEach(dj => {
         dj.classList.remove("is-active");
     })

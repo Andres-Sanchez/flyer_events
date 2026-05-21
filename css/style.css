@@ -5,7 +5,7 @@
 
 @import url('https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap');
 
-
+/* Animazioni */
 @keyframes underlineAnimaction {
     from {
         width: 0px;
@@ -35,20 +35,7 @@
         transform: scale(1);
     }
 
-    /*
-cosi si crea la pausa  
-0–5% → colpo
-
-5–10% → ritorno netto ritorniamo al valore di 0% questa è pausa
-
-10–100% → fermo assoluto 
-e giù allungiamo la durata dell'animazione 
-*/
-
 }
-
-
-
 
 @keyframes latinoSpan {
 
@@ -135,15 +122,31 @@ e giù allungiamo la durata dell'animazione
 }
 
 
+@keyframes disco {
+    from {
+        transform: rotate(0);
+    }
+
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* Animazioni END */
+
 /* Stili Generali */
 
 * {
     box-sizing: border-box;
     margin: 0;
     padding: 0;
-
 }
 
+/* 
+Usa per verificare cosa e fuori spazio
+* {
+    outline: 1px solid red;
+} */
 
 :root {
 
@@ -213,6 +216,8 @@ e giù allungiamo la durata dell'animazione
 
 }
 
+
+
 html {
     scrollbar-width: none;
 }
@@ -262,7 +267,6 @@ h4 {
     display: grid;
     grid-template-columns: repeat(1, auto);
     grid-template-rows: auto;
-    /* 100px 180px 180px 200px 60px */
     background-color: #000;
     color: #ffffff;
     gap: var(--space-lg);
@@ -281,8 +285,8 @@ h4 {
 
 
 .header-logo {
-    max-width: 100px;
-    max-height: 100px;
+    max-width: 100%;
+    height: auto;
     display: flex;
     justify-content: center;
     align-items: center;
@@ -290,25 +294,16 @@ h4 {
 }
 
 figure {
+    max-width: 80px;
+    max-height: 80px;
     display: flex;
     justify-content: center;
-    align-items: left;
+    align-items: center;
     flex-direction: column;
     gap: var(--space-md);
     font-family: var(--font-secondary);
     text-align: center;
     padding: var(--space-md);
-}
-
-
-@keyframes disco {
-    from {
-        transform: rotate(0);
-    }
-
-    to {
-        transform: rotate(360deg);
-    }
 }
 
 img {
@@ -324,7 +319,9 @@ img.rotaction {
     animation-timing-function: linear;
 }
 
-
+figcaption {
+    max-width: 80px;
+}
 
 .header-info {
     margin-top: var(--space-md);
@@ -382,7 +379,7 @@ img.rotaction {
     animation-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
 }
 
-#flyer-hero .btn-cta {
+.btn-cta {
     width: var(--btn-sm-w);
     height: var(--btn-sm-h);
     background-color: var(--btnCta-Bg-color);
@@ -624,23 +621,26 @@ img.rotaction {
 
 .general-info {
     line-height: 1.4;
-}
-
-.general-info .info-card span::before {
-    content: "•";
-}
-
-.general-info .info-card span {
-    display: block;
-}
-
-.general-info:not(.title-info) {
     border: 1px solid rgba(255, 255, 255, 0.3);
     padding: var(--space-sm);
     border-radius: var(--space-sm);
 }
 
-#flyer-info .btn-cta-info {
+.info-card span::before {
+    content: "•";
+}
+
+.info-card span {
+    display: block;
+}
+
+/* .general-info:not(.title-info) {
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    padding: var(--space-sm);
+    border-radius: var(--space-sm);
+} */
+
+.btn-cta-info {
     width: var(--btn-md-w);
     height: var(--btn-sm-h);
     padding: var(--btn-padding-sm);
@@ -699,9 +699,9 @@ img.rotaction {
 
     }
 
-    .header-logo figure img {
-        width: 110px;
-        height: 100px;
+    img {
+        max-width: 100%;
+        height: auto;
     }
 
     #flyer-hero {
@@ -716,7 +716,7 @@ img.rotaction {
 
     }
 
-    #flyer-hero .btn-cta {
+    .btn-cta {
         width: var(--btn-md-w);
         height: var(--btn-md-h);
         padding: var(--btn-padding-xl);
@@ -738,7 +738,7 @@ img.rotaction {
         gap: var(--space-md);
     }
 
-    #flyer-info .btn-cta-info {
+    .btn-cta-info {
         width: var(--btn-lg-w);
         height: var(--btn-md-h);
         padding: var(--btn-padding-lg);
@@ -757,7 +757,7 @@ img.rotaction {
 @media screen and (orientation: landscape) and (min-width:1024px) {
     .flyer {
         width: 100%;
-        max-width: 1279px;
+        max-width: 1280px;
         grid-template-columns: repeat(2, 1fr);
     }
 
