@@ -4,8 +4,14 @@ const playerBtn = document.querySelector(".cta-player");
 const icon = playerBtn.querySelector("i");
 const djCard = document.querySelectorAll(".dj-card");
 const playAudio = document.getElementById("playAudio");
+const imgLogo = document.getElementById("imgLogo");
+window.addEventListener("DOMContentLoaded", () => {
+    history.scrollRestoration = "manual";
+    window.scrollTo(0, 0);
+})
 
-console.log();
+
+
 
 /* random player */
 const randomPlayer = () => {
@@ -41,7 +47,14 @@ playerBtn.addEventListener("click", playPlayer);
 
 
 /* Rimuovo lo stato active quando l'audio è in pausa attraverso l'evento */
+
+playAudio.addEventListener("play", () => {
+    imgLogo.classList.add("rotaction");
+})
+
 playAudio.addEventListener("pause", () => {
+
+    imgLogo.classList.remove("rotaction");
 
     djCard.forEach(dj => {
         dj.classList.remove("is-active");
