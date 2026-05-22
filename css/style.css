@@ -6,6 +6,50 @@
 @import url('https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap');
 
 /* Animazioni */
+
+/* Preloader */
+@keyframes beat {
+    0% {
+        transform: scale(0.90);
+    }
+
+    25% {
+        transform: scale(1.2);
+        border: 1px solid var(--accent-creative);
+
+    }
+
+    50% {
+        transform: scale(0.90);
+
+    }
+
+    75% {
+        transform: scale(1.2);
+        border: 1px solid var(--accent-creative);
+
+    }
+
+    100% {
+        transform: scale(0.90);
+
+    }
+
+}
+
+/* Preloader END*/
+
+@keyframes disco {
+    from {
+        transform: rotate(0);
+    }
+
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+
 @keyframes underlineAnimaction {
     from {
         width: 0px;
@@ -121,17 +165,6 @@
 
 }
 
-
-@keyframes disco {
-    from {
-        transform: rotate(0);
-    }
-
-    to {
-        transform: rotate(360deg);
-    }
-}
-
 /* Animazioni END */
 
 /* Stili Generali */
@@ -190,6 +223,11 @@ Usa per verificare cosa e fuori spazio
     --btn-border-sm: 4px;
     --btn-border-md: 8px;
 
+    /* Clori Preloader */
+    --bg-dark: #0f0f0f;
+    --accent-dark: hsl(179, 100%, 60%);
+    --accent-creative: #fdcb6e;
+
     --color-border: #e5e5e5;
     --btnCta-Bg-color: #ffffff;
     --btnCta-color: #000;
@@ -228,6 +266,11 @@ html::-webkit-scrollbar {
 
 body {
     font-family: var(--font-base);
+    overflow: hidden;
+}
+
+body.unlockScroll {
+    overflow: auto;
 }
 
 
@@ -254,6 +297,101 @@ h4 {
 
 /* Typography END */
 
+/*   preloader */
+
+.container-heartbeat {
+    position: fixed;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: var(--bg-dark);
+    opacity: 1;
+    z-index: 3;
+}
+
+.container-heartbeat.is-invisible {
+    opacity: 0;
+    transition: opacity 0.6s ease-in-out;
+}
+
+.heart {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: var(--space-md);
+}
+
+
+
+.beat0 {
+
+    animation-name: beat;
+    animation-duration: 1.6s;
+    animation-iteration-count: 2;
+    animation-timing-function: ease-out;
+    width: 15px;
+    height: 15px;
+    border: 1px solid var(--accent-dark);
+    border-radius: 100%;
+
+}
+
+.beat1 {
+
+    animation-name: beat;
+    animation-duration: 1.3s;
+    animation-delay: 0.2s;
+    animation-iteration-count: 2;
+    animation-timing-function: ease-in;
+    width: 50px;
+    height: 50px;
+    border: 1px solid var(--accent-dark);
+    border-radius: 100%;
+
+}
+
+.beat2 {
+    animation-name: beat;
+    animation-duration: 1.3s;
+    animation-delay: 0.4s;
+    animation-iteration-count: 2;
+    animation-timing-function: ease-in;
+    width: 100px;
+    height: 100px;
+    border: 1px solid var(--accent-dark);
+    border-radius: 100%;
+
+}
+
+.beat3 {
+    animation-name: beat;
+    animation-duration: 1s;
+    animation-delay: 0.6s;
+    animation-iteration-count: 2;
+    animation-timing-function: ease-in;
+    width: 150px;
+    height: 150px;
+    border: 1px solid var(--accent-dark);
+    border-radius: 100%;
+
+}
+
+.beat4 {
+    animation-name: beat;
+    animation-duration: 1s;
+    animation-delay: 0.8s;
+    animation-iteration-count: 2;
+    animation-timing-function: ease-in-out;
+    width: 200px;
+    height: 200px;
+    border: 1px solid var(--accent-dark);
+    border-radius: 100%;
+
+}
+
+/*   preloader END*/
+
 
 /* Sezione Header */
 .flyer_container {
@@ -271,6 +409,16 @@ h4 {
     color: #ffffff;
     gap: var(--space-lg);
     padding: var(--space-sm);
+    opacity: 0;
+    transform: scale(0.98);
+    transform-origin: top;
+}
+
+.flyer.is-visible {
+    opacity: 1;
+    transform: scale(1);
+    transition: opacity 0.6s ease-in, transform 0.6s ease-in;
+
 }
 
 
@@ -375,7 +523,7 @@ figcaption {
 .header-title .under-line:first-of-type {
     animation-name: underlineAnimaction;
     animation-duration: 1.4s;
-    animation-delay: 500ms;
+    animation-delay: 3s;
     animation-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
 }
 

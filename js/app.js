@@ -1,5 +1,8 @@
-console.log("collegato");
 
+const containerHeartbeat = document.querySelector(".container-heartbeat");
+const beat = document.querySelector(".beat0");
+
+const flyer = document.querySelector(".flyer");
 const playerBtn = document.querySelector(".cta-player");
 const icon = playerBtn.querySelector("i");
 const djCard = document.querySelectorAll(".dj-card");
@@ -12,6 +15,46 @@ window.addEventListener("DOMContentLoaded", () => {
     window.scrollTo(0, 0);
 })
 
+
+/* preloader */
+
+
+let pageReady = false;
+let animationReady = false;
+
+window.addEventListener("load", () => {
+    pageReady = true;
+    closeLoader();
+
+})
+
+
+
+beat.addEventListener("animationend", () => {
+    animationReady = true;
+    closeLoader();
+}, { once: true })
+
+const closeLoader = () => {
+    if (pageReady && animationReady) {
+        containerHeartbeat.classList.add("is-invisible");
+    }
+
+    containerHeartbeat.addEventListener("transitionend", () => {
+        containerHeartbeat.style.display = "none";
+        flyer.classList.add("is-visible");
+        unlockScroll();
+
+    }, { once: true })
+}
+
+const unlockScroll = () => {
+    flyer.addEventListener("transitionend", () => {
+        document.body.classList.add("unlockScroll");
+    })
+}
+
+/* preloader END*/
 
 
 /* random player */
@@ -50,7 +93,7 @@ playerBtn.addEventListener("click", playPlayer);
 playAudio.addEventListener("play", () => {
     imgLogo.classList.add("rotaction");
 })
-/* Rimuovo lo stato active quando l'audio è in pausa attraverso l'evento */
+
 
 
 
@@ -77,17 +120,16 @@ playAudio.addEventListener("ended", () => {
 /* click su card singole */
 let isSelected = null;
 djCard.forEach(card => {
-    /* “a ogni DJ attacco un click” */
+
     card.addEventListener("click", () => {
 
-        /* stai facendo un NUOVO giro su TUTTE le DJ
-         qui finalmente “parli a tutte” */
+
         djCard.forEach(dj => {
             dj.classList.remove('is-active');
         });
 
 
-        /* accendi solo quella cliccata*/
+
         card.classList.add('is-active');
 
         const selected = card.dataset.audio;
