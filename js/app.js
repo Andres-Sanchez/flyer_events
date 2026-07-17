@@ -11,8 +11,13 @@ const imgLogo = document.getElementById("imgLogo");
 
 
 window.addEventListener("DOMContentLoaded", () => {
-    history.scrollRestoration = "manual";
-    window.scrollTo(0, 0);
+
+    if ("scrollRestoration" in history) {
+        history.scrollRestoration = "manual";
+        window.scrollTo(0, 0);
+    }
+
+
 })
 
 
@@ -56,9 +61,19 @@ const unlockScroll = () => {
 
 /* preloader END*/
 
+/* Gestione Icone */
+const setPlayIcon = () => {
+    icon.classList.add("fa-play");
+    icon.classList.remove("fa-pause");
+};
 
+
+const setPauseIcon = () => {
+    icon.classList.remove("fa-play");
+    icon.classList.add("fa-pause");
+};
 /* random player */
-const randomPlayer = () => {
+const selectRandomTrack = () => {
     const djRandom = Math.floor(Math.random() * djCard.length);
 
     djCard.forEach((dj, index) => {
@@ -76,13 +91,11 @@ const playPlayer = () => {
     playerBtn.classList.toggle("is-playing");
 
     if (playerBtn.classList.contains("is-playing")) {
-        icon.classList.remove("fa-play");
-        icon.classList.add("fa-pause");
-        randomPlayer();
+        setPauseIcon();
+        selectRandomTrack();
         playAudio.play();
     } else {
-        icon.classList.add("fa-play");
-        icon.classList.remove("fa-pause");
+        setPlayIcon();
         playAudio.pause();
     }
 }
@@ -103,8 +116,7 @@ playAudio.addEventListener("pause", () => {
 
     djCard.forEach(dj => {
         dj.classList.remove("is-active");
-        icon.classList.add("fa-play");
-        icon.classList.remove("fa-pause");
+        setPlayIcon();
         playerBtn.classList.remove("is-playing");
     })
 })
@@ -136,12 +148,10 @@ djCard.forEach(card => {
 
         if (card.classList.contains("is-active")) {
             playerBtn.classList.add("is-playing");
-            icon.classList.remove("fa-play");
-            icon.classList.add("fa-pause");
+            setPauseIcon();
         } else {
             playerBtn.classList.remove("is-playing");
-            icon.classList.add("fa-play");
-            icon.classList.remove("fa-pause");
+            setPlayIcon();
 
         }
 

@@ -39,6 +39,7 @@
 
 /* Preloader END*/
 
+/* Logo Animation */
 @keyframes disco {
     from {
         transform: rotate(0);
@@ -49,6 +50,7 @@
     }
 }
 
+/*Under Line Animation */
 
 @keyframes underlineAnimaction {
     from {
@@ -57,10 +59,12 @@
 
     to {
         transform: scaleX(1);
+        transform: scaleY(1.8);
     }
 
 }
 
+/* Card Hip Hop Animation */
 @keyframes hiphopSpan {
     0% {
         transform: scale(1);
@@ -81,6 +85,7 @@
 
 }
 
+/* Card Latino Animation */
 @keyframes latinoSpan {
 
     0% {
@@ -111,7 +116,7 @@
 
 }
 
-
+/* Card Techno Animation */
 @keyframes techno {
 
 
@@ -138,7 +143,7 @@
 
 }
 
-
+/* Card Techno Animation part 2  only span elemnt*/
 @keyframes technoSpan {
 
 
@@ -185,6 +190,13 @@ Usa per verificare cosa e fuori spazio
 
     --font-base: "Montserrat", sans-serif;
     --font-secondary: "Changa One", sans-serif;
+
+    --fs-xs: 8px;
+    --fs-sm: 12px;
+    --fs-base: 16px;
+    --fs-lg: 20px;
+    --fs-xl: 24px;
+    --fs-xxl: 28px;
 
     --h1-size: 2.2rem;
     --h1-size-tablet-p: 2.6rem;
@@ -249,9 +261,6 @@ Usa per verificare cosa e fuori spazio
     --techno-border: #0000FF;
     --techno-color: #9ACD32;
     --techno-shadow: #00FFFF;
-
-
-
 }
 
 
@@ -267,6 +276,7 @@ html::-webkit-scrollbar {
 body {
     font-family: var(--font-base);
     overflow: hidden;
+    background-color: #000;
 }
 
 body.unlockScroll {
@@ -305,7 +315,7 @@ h4 {
     display: flex;
     align-items: center;
     justify-content: center;
-    background-color: var(--bg-dark);
+    background-color: transparent;
     opacity: 1;
     z-index: 3;
 }
@@ -395,6 +405,7 @@ h4 {
 
 /* Sezione Header */
 .flyer_container {
+    min-height: 100vh;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -420,9 +431,6 @@ h4 {
     transition: opacity 0.6s ease-in, transform 0.6s ease-in;
 
 }
-
-
-
 
 .header-container {
 
@@ -512,9 +520,8 @@ figcaption {
 
 }
 
-
-
 .header-title .under-line {
+
     height: var(--under-line-h);
     width: var(--under-line-w);
     background-color: var(--color-border);
@@ -522,8 +529,8 @@ figcaption {
 
 .header-title .under-line:first-of-type {
     animation-name: underlineAnimaction;
-    animation-duration: 1.4s;
-    animation-delay: 3s;
+    animation-duration: 1.6s;
+    animation-delay: 3.5s;
     animation-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
 }
 
@@ -584,7 +591,6 @@ figcaption {
 
 }
 
-/* bicchiere */
 .cta-player {
     cursor: pointer;
     position: relative;
@@ -609,7 +615,7 @@ figcaption {
 
 }
 
-/* liquido al interno del bicchiere */
+/* Animated fill effect */
 .cta-player::before {
     content: "";
     position: absolute;
@@ -782,12 +788,6 @@ figcaption {
     display: block;
 }
 
-/* .general-info:not(.title-info) {
-    border: 1px solid rgba(255, 255, 255, 0.3);
-    padding: var(--space-sm);
-    border-radius: var(--space-sm);
-} */
-
 .btn-cta-info {
     width: var(--btn-md-w);
     height: var(--btn-sm-h);
@@ -818,6 +818,42 @@ figcaption {
 .social-container a {
 
     color: #ffffff;
+}
+
+/* Error Page */
+
+
+.error-page {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+    text-align: center;
+    padding: 2rem;
+    background-color: var(--bg-dark);
+}
+
+.error-page h1 {
+    font-size: 5rem;
+    color: var(--btnCta-Bg-color);
+}
+
+.error-page h2 {
+    color: var(--btnCta-Bg-color);
+}
+
+.error-page p {
+    max-width: 450px;
+    color: var(--btnCta-Bg-color);
+}
+
+.error-page .btn-cta {
+    width: var(--btn-lg-w);
+    background-color: var(--btnCta-Bg-color);
+    color: var(--bg-dark);
+
 }
 
 
@@ -903,6 +939,10 @@ figcaption {
 }
 
 @media screen and (orientation: landscape) and (min-width:1024px) {
+
+
+
+
     .flyer {
         width: 100%;
         max-width: 1280px;
@@ -938,6 +978,11 @@ figcaption {
 
     }
 
+    .error-page .btn-cta {
+        display: flex;
+        align-items: center;
+        font-size: var(--fs-lg);
+    }
 
 }
 
@@ -955,4 +1000,18 @@ figcaption {
         gap: var(--space-xxl);
 
     }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+
+        animation: none !important;
+        transition: none !important;
+        scroll-behavior: auto !important;
+
+    }
+
 }
