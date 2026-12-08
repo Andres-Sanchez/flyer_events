@@ -420,7 +420,7 @@ h4 {
     color: #ffffff;
     gap: var(--space-lg);
     padding: var(--space-sm);
-    opacity: 0;
+    opacity: 0.01;
     transform: scale(0.98);
     transform-origin: top;
 }
