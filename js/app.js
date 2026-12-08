@@ -22,7 +22,9 @@ window.addEventListener("DOMContentLoaded", () => {
 
 
 /* preloader */
-
+const reducedMotion = window.matchMedia(
+    "(prefers-reduced-motion: reduce)"
+);
 
 let pageReady = false;
 let animationReady = false;
@@ -41,19 +43,33 @@ beat.addEventListener("animationend", () => {
 }, { once: true })
 
 const closeLoader = () => {
-    if (pageReady && animationReady) {
-        containerHeartbeat.classList.add("is-invisible");
-    }
 
-    containerHeartbeat.addEventListener("transitionend", () => {
+    if (reducedMotion.matches) {
         containerHeartbeat.style.display = "none";
         flyer.classList.add("is-visible");
         unlockScroll();
+        return;
+    }
 
-    }, { once: true })
+    if (pageReady && animationReady) {
+        containerHeartbeat.classList.add("is-invisible");
+
+        containerHeartbeat.addEventListener("transitionend", () => {
+            containerHeartbeat.style.display = "none";
+            flyer.classList.add("is-visible");
+            unlockScroll();
+
+        }, { once: true })
+    }
+
+
 }
 
 const unlockScroll = () => {
+    if (reducedMotion.matches) {
+        document.body.classList.add("unlockScroll");
+        return;
+    }
     flyer.addEventListener("transitionend", () => {
         document.body.classList.add("unlockScroll");
     })
